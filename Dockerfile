@@ -9,7 +9,7 @@ RUN npm ci --omit=dev --no-audit --no-fund
 
 # Photos uploaded through Pages CMS: turn upright, shrink to at most 1600 px, recompress and drop all metadata
 # (camera data and GPS location). The repository keeps the originals; only these copies go live.
-FROM alpine:3.24 AS photos
+FROM alpine:3.25 AS photos
 RUN apk add --no-cache imagemagick imagemagick-jpeg imagemagick-webp
 COPY public/assets/images/uploads/ /uploads/
 RUN find /uploads -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) \
@@ -17,7 +17,7 @@ RUN find /uploads -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png'
 
 # Song samples uploaded through Pages CMS: audio only (no cover art), all metadata dropped, 128 kbit/s,
 # same format and file name so songs.json stays valid. The repository keeps the originals.
-FROM alpine:3.24 AS audio
+FROM alpine:3.25 AS audio
 RUN apk add --no-cache ffmpeg
 COPY public/assets/media/uploads/ /uploads/
 RUN find /uploads -type f \( -iname '*.mp3' -o -iname '*.m4a' \) -exec sh -c '\
